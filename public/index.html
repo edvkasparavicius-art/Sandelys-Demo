@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandėlio skenavimas</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Sandėlio skenavimo sistema</h1>
+
+    <div class="card">
+      <h2>Vieta</h2>
+
+      <div class="custom-select-wrapper">
+        <div class="custom-select-selected" onclick="toggleDropdown()">
+          <span id="selectText">Pasirinkite...</span>
+          <span>▾</span>
+        </div>
+        <div id="selectDropdown" class="custom-select-dropdown" style="display:none;"></div>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <button class="btn-secondary" type="button" onclick="rodytiNaujaVieta()">+ Nauja vieta</button>
+      </div>
+
+      <div id="naujaVietaDiv" style="display:none; margin-top:10px;">
+        <label for="naujaVieta">Vietos pavadinimas</label>
+        <input id="naujaVieta" placeholder="Pvz. Sandėlis A" />
+        <button class="btn-primary" type="button" style="margin-top:10px;" onclick="pridėtiVieta()">Pridėti</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Skenavimas</h2>
+      <button class="btn-primary" type="button" onclick="toggleSkeneris()">📷 Skenuoti</button>
+
+      <div id="skeneris" style="display:none; margin-top:10px;">
+        <div id="reader"></div>
+        <button class="btn-stop" type="button" onclick="toggleSkeneris()">⏹ Stop</button>
+      </div>
+
+      <div id="rezultatas" style="display:none; margin-top:10px;">
+        <label>Nuskaitytas kodas</label>
+        <div id="kodasText" class="kodas-display"></div>
+        <button class="btn-save" type="button" onclick="issaugoti()">✅ Išsaugoti</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Rankinis įvedimas</h2>
+      <label for="rankiniKodas">Barkodo numeris</label>
+      <div class="row">
+        <input id="rankiniKodas" placeholder="Įveskite barkodą" />
+        <button class="btn-manual-save" type="button" onclick="issaugotiRankini()">Išsaugoti</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>El. paštas (Excel siuntimui)</h2>
+
+      <div class="email-select-wrapper custom-select-wrapper">
+        <div class="custom-select-selected" onclick="toggleEmailDropdown()">
+          <span id="emailText">Pasirinkite...</span>
+          <span>▾</span>
+        </div>
+        <div id="emailDropdown" class="custom-select-dropdown" style="display:none;"></div>
+      </div>
+
+      <div class="row" style="margin-top:10px;">
+        <button class="btn-secondary" type="button" onclick="rodytiNaujaEmail()">+ Naujas el. paštas</button>
+        <button id="siustiBtn" class="btn-primary" type="button" onclick="siustiEmail()">📤 Siųsti</button>
+      </div>
+
+      <div id="naujoEmailDiv" style="display:none; margin-top:10px;">
+        <label for="naujoEmailInput">El. pašto adresas</label>
+        <input id="naujoEmailInput" placeholder="vardas@example.com" />
+        <button class="btn-primary" type="button" style="margin-top:10px;" onclick="pridėtiEmail()">Pridėti</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Istorija</h2>
+      <div class="row">
+        <button class="btn-refresh" type="button" onclick="krautiIrasus()">Atnaujinti</button>
+        <button class="btn-stop" type="button" onclick="tryntiVisus()">Išvalyti visus</button>
+        <a class="btn-secondary" href="/api/export" style="text-align:center; padding:10px 14px; text-decoration:none;">Atsisiųsti Excel</a>
+      </div>
+      <div id="sarasas" style="margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/html5-qrcode@2.3.10/minified/html5-qrcode.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
